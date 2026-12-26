@@ -471,6 +471,7 @@ class Handler(BaseHTTPRequestHandler):
             "X-Knit-Pattern": pat,
             "X-Knit-Palette": pal["id"],
             "X-Knit-Wh": "%dx%d" % (w, h),
+            "X-Knit-Seed-Ascii": quote(seed, safe=""),
         }
         inm = self.headers.get("If-None-Match")
         if inm and inm.strip() == etag:
