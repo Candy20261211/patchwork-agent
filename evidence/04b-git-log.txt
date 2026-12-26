@@ -1,0 +1,6 @@
+# 04b - commit log (git log)
+# exported at: 2026-12-27 03:00:54 CST
+# command: git log --format='%H %ad %s' --date=iso-strict
+# note: the commit that adds this file is not listed (self-reference); full history is in git log.
+
+21a5976af6aa2a870bb31c0e6183ba4c1c68e3d1 2026-12-27T03:00:54+08:00 Patchwork: initial app, tests and evidence drafts
