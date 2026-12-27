@@ -316,7 +316,7 @@ def page_runs() -> str:
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Patchwork - runs</title>{FAVICON}
 <style>{CSS}</style></head><body>{NAV}<main><h1>runs</h1>
-<div class="sub">Same site, second watch: the step count drops. 5 steps on the first visit, 2 after.</div>
+<div class="sub">Same site, second watch: the step count drops. Offline numbers are from a Local test run, 2026-12-24, 127.0.0.1: 5 steps first visit, 2 steps second watch.</div>
 <div class="scroll"><table><tr><th>#</th><th>when</th><th>job</th><th>fetched</th><th>mode</th><th>steps</th><th>price</th>
 <th>matched</th><th>reported</th><th>audit</th></tr>{rows}</table></div></main></body></html>"""
 
