@@ -5,8 +5,8 @@ base_url        : https://lynx-patchwork-caka5.sprites.app
 file            : evidence/15b-tick-demo.mp4
 size_bytes      : 2348832
 sha256          : f6a0da50344f02e4424166597e0a489330328cd5fb6639a1753103c5e31a497a
-driver          : 参赛/knit/守候/record_demo_tick.mjs (Playwright Chromium, 1280x720, recordVideo)
-command         : BASE=https://lynx-patchwork-caka5.sprites.app OUT=/mnt/mushroom_kingdom/参赛/knit/真域名重录_1300 PW_PATH=/tmp/pw_rec/node_modules/playwright-core node record_demo_tick.mjs
+driver          : record_demo_tick.mjs (internal recording script; Playwright Chromium, 1280x720, recordVideo)
+command         : BASE=https://lynx-patchwork-caka5.sprites.app OUT=<local recording dir> PW_PATH=<playwright-core> node record_demo_tick.mjs
 
 ## why a second pass
 
