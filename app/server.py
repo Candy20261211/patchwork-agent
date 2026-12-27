@@ -321,13 +321,33 @@ def page_runs() -> str:
 <th>matched</th><th>reported</th><th>audit</th></tr>{rows}</table></div></main></body></html>"""
 
 
+def public_connectors(rows) -> list[dict]:
+    """Public view of connector state: name + match only.
+
+    The gateway URL embeds the connection id, so it stays inside the process.
+    /api/connector-call still works: it resolves the real URL server-side.
+    """
+    return [{"name": str(r.get("name") or ""), "match": str(r.get("match") or "none")}
+            for r in (rows or [])]
+
+
+def public_connector_find(info: dict) -> dict:
+    """Mask the connection id inside the usage snippet too: the snippet is
+    copied verbatim from `sprite-env connectors find` and carries the raw
+    gateway URL."""
+    out = dict(info or {})
+    if out.get("usage_snippet"):
+        out["usage_snippet"] = partner_call._mask(out["usage_snippet"])
+    return out
+
+
 def state() -> dict:
     d = agent.data_dir()
     items = agent.lessons(d)
     rs = agent.runs(d)
     return {"lessons": len(items), "patches": len(items), "runs": len(rs),
             "last_runs": rs[-5:], "watches": agent.load_watches(),
-            "connectors": agent.connector_status(probe=False)}
+            "connectors": public_connectors(agent.connector_status(probe=False))}
 
 
 SRC_SKIP_DIRS = {"data", "__pycache__", ".venv", ".git", "node_modules"}
@@ -419,11 +439,11 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/api/state":
             return self._json(200, state())
         if p == "/api/connectors":
-            return self._json(200, {"connectors": agent.connector_status()})
+            return self._json(200, {"connectors": public_connectors(agent.connector_status())})
         if p == "/api/connector-find":
             qs = parse_qs(u.query)
             name = (qs.get("name") or ["pinecone"])[0]
-            return self._json(200, partner_call.find(name))
+            return self._json(200, public_connector_find(partner_call.find(name)))
         if p == "/api/connector-call":
             qs = parse_qs(u.query)
             name = (qs.get("name") or ["pinecone"])[0]
