@@ -1,0 +1,18 @@
+# 03 - connector call record - Hack-mas 2026
+# Rule 3: use at least one Sprites connector. One real request fired from inside
+# the Sprite through the Fly.io Sprites connector gateway.
+# Gateway auth: the gateway identifies the Sprite; no Authorization header is sent.
+# The connection id in the gateway URL is masked as <id>. No token or key is recorded.
+connector: pinecone
+method: GET
+gateway_path: /indexes
+gateway_url: http://sprite.internal/v1/gateway/pinecone/<id>/indexes
+called_at_cst: 2026-12-27 08:40:53 CST
+called_at_utc: 2026-12-27 00:40:53 UTC
+http_status: 200
+ok: true
+response_bytes: 14
+response_head: {"indexes":[]}
+error: none
+source_endpoint: https://lynx-patchwork-caka5.sprites.app/api/connector-call?name=pinecone&path=/indexes
+written_by: echo

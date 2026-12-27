@@ -90,7 +90,7 @@ in `app/README.md`.
 
     evidence/04a-first-commit.txt      the first commit of this repo, date and hash
     evidence/04b-git-log.txt           full commit history at submission time
-    evidence/03/03-connector-call-20261226.log   connector call record (from the live run:
+    evidence/03/03-connector-call-20261227.log   connector call record (from the live run:
                                        name, gateway path, HTTP status, reply)
     evidence/08-deadlines.md           deadline conversion
     evidence/10-tos-check.md           terms check
