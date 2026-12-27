@@ -1,0 +1,18 @@
+# 13-sleep-test.txt - free plan sleep/wake probe (read-only)
+url: https://lynx-patchwork-caka5.sprites.app
+idle_seconds: 3250
+started_utc: 2026-12-27T05:34:24Z
+started_cst: 2026-12-27 13:34:24 +0800
+probe: GET /api/state (counts) then GET / (page); no request is sent during the idle window
+
+[phase 1 | baseline] utc=2026-12-27T05:34:26Z cst=2026-12-27 13:34:26 +0800 status=200 latency_ms=2262 lessons=2 patches=2 runs=2
+[phase 1 | page] utc=2026-12-27T05:34:27Z cst=2026-12-27 13:34:27 +0800 status=200 latency_ms=925
+
+[phase 2 | after 3250s idle] utc=2026-12-27T06:28:41Z cst=2026-12-27 14:28:41 +0800 status=200 latency_ms=3321 lessons=2 patches=2 runs=2
+[phase 2 | page] utc=2026-12-27T06:28:42Z cst=2026-12-27 14:28:42 +0800 status=200 latency_ms=799
+
+reachable_before_idle: true
+reachable_after_idle: true
+lessons_intact_after_idle: true
+verdict: PASS
+
