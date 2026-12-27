@@ -1,0 +1,9 @@
+15a /knit same-seed same-image sha256 record (Ellis)
+base          : http://127.0.0.1:18791
+url           : /knit?seed=ugly-cat
+run1 sha256   : 06c69d1116ee6a65c0d25c6378c77ecea1efda27a196f6b60e68ac7a4fe58399
+run2 sha256   : 06c69d1116ee6a65c0d25c6378c77ecea1efda27a196f6b60e68ac7a4fe58399
+same          : True
+other seed sha: e888bab1e34f4aa579b6d3e0aaa21ec0ee8800ba647115f5f826d1d2fcc6a239   (/knit?seed=other)
+etag          : "knit-1f2b117297ad5b0a"
+png           : 8543B  900x900  /knit.png?seed=ugly-cat

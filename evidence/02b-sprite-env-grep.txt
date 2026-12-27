@@ -1,0 +1,12 @@
+Slot 02b - sprite environment has no key/token variables
+
+Sprite:          lynx-patchwork (org lynx-team)
+Command run in:  env | grep -i -E 'key|token'
+How:             Sprites API exec, POST /v1/sprites/lynx-patchwork/exec (runs inside the sprite as user 'sprite')
+When:            2026-12-27 09:49 CST (01:49 UTC)
+exit_status:     1
+stdout:          (empty, 0 lines)
+stderr:          (empty)
+
+Result: 0 lines matched. No API key or token is present in the sprite environment.
+Connector credentials stay with the Sprites connector gateway; the sprite never sees them.
