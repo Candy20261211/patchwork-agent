@@ -3,6 +3,7 @@
 A personal web agent that keeps its own experience on disk and knits every
 lesson it learns into a sweater. The longer it works for you, the uglier it
 gets. Pure Python stdlib — no dependencies, no API key inside the machine.
+Requires Python 3.8 or newer.
 
 ## Files on disk
 

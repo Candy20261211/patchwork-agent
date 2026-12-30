@@ -69,6 +69,12 @@ colleague.
 
 ## Run it
 
+Needs Python 3.8 or newer, stdlib only. (`python3` 3.6 fails on
+`from __future__ import annotations`.) If your default `python3` is older,
+make the venv with a newer interpreter first and setup.sh reuses it:
+
+    python3.11 -m venv app/.venv
+
     cd app
     sh setup.sh                        # .venv (stdlib only) + seeds data/watches.json
     PORT=8080 ./.venv/bin/python server.py
